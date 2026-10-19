@@ -1,0 +1,242 @@
+{
+  "technical_checks_passed": true,
+  "leakage_free_certified": false,
+  "model_readiness": "Two requested mitigations verified; label and sensor provenance remain unverified",
+  "checks": [
+    {
+      "check": "Original source hash",
+      "status": "PASS",
+      "detail": "Original CSV matches recorded SHA-256."
+    },
+    {
+      "check": "Explicit model input allowlist",
+      "status": "PASS",
+      "detail": "Target, IDs, timestamp, and generator speed are excluded."
+    },
+    {
+      "check": "Every source row accounted for",
+      "status": "PASS",
+      "detail": "Every source row appears in one retained partition or the independently reproduced exclusion manifest."
+    },
+    {
+      "check": "Excluded rows preserve source labels and timestamps",
+      "status": "PASS",
+      "detail": "Excluded observations remain traceable; only complete crossing positive runs are excluded."
+    },
+    {
+      "check": "Timing-sensitive fields excluded",
+      "status": "PASS",
+      "detail": "All six unverified history/counter features are absent from both model inputs and prepared CSVs."
+    },
+    {
+      "check": "No retained positive proxy run spans partitions",
+      "status": "PASS",
+      "detail": "Checked with run IDs from the complete original source, not resegmented after exclusions."
+    },
+    {
+      "check": "Strict chronology: train/validation",
+      "status": "PASS",
+      "detail": "Every earlier-partition timestamp precedes every later-partition timestamp."
+    },
+    {
+      "check": "Strict chronology: validation/test",
+      "status": "PASS",
+      "detail": "Every earlier-partition timestamp precedes every later-partition timestamp."
+    },
+    {
+      "check": "No repeated turbine/time keys",
+      "status": "PASS",
+      "detail": "No turbine/timestamp key occurs twice."
+    },
+    {
+      "check": "Imputation values reproduce training-only medians",
+      "status": "PASS",
+      "detail": "Recomputed from source rows assigned to training, without validation/test rows."
+    },
+    {
+      "check": "Missing indicator schema learned from training",
+      "status": "PASS",
+      "detail": "Indicator source columns match training missingness only."
+    },
+    {
+      "check": "train: expected schema",
+      "status": "PASS",
+      "detail": "Audit metadata and label are stored separately from the model allowlist."
+    },
+    {
+      "check": "train: labels and metadata preserved",
+      "status": "PASS",
+      "detail": "Checked against original source row IDs."
+    },
+    {
+      "check": "train: only training-median fills",
+      "status": "PASS",
+      "detail": "Observed readings preserved within CSV round-trip precision; missing values use fixed training medians."
+    },
+    {
+      "check": "train: missing indicators preserved",
+      "status": "PASS",
+      "detail": "Flags reflect pre-imputation missingness."
+    },
+    {
+      "check": "train: finite numeric inputs",
+      "status": "PASS",
+      "detail": "No missing, infinite, or text model inputs."
+    },
+    {
+      "check": "validation: expected schema",
+      "status": "PASS",
+      "detail": "Audit metadata and label are stored separately from the model allowlist."
+    },
+    {
+      "check": "validation: labels and metadata preserved",
+      "status": "PASS",
+      "detail": "Checked against original source row IDs."
+    },
+    {
+      "check": "validation: only training-median fills",
+      "status": "PASS",
+      "detail": "Observed readings preserved within CSV round-trip precision; missing values use fixed training medians."
+    },
+    {
+      "check": "validation: missing indicators preserved",
+      "status": "PASS",
+      "detail": "Flags reflect pre-imputation missingness."
+    },
+    {
+      "check": "validation: finite numeric inputs",
+      "status": "PASS",
+      "detail": "No missing, infinite, or text model inputs."
+    },
+    {
+      "check": "test: expected schema",
+      "status": "PASS",
+      "detail": "Audit metadata and label are stored separately from the model allowlist."
+    },
+    {
+      "check": "test: labels and metadata preserved",
+      "status": "PASS",
+      "detail": "Checked against original source row IDs."
+    },
+    {
+      "check": "test: only training-median fills",
+      "status": "PASS",
+      "detail": "Observed readings preserved within CSV round-trip precision; missing values use fixed training medians."
+    },
+    {
+      "check": "test: missing indicators preserved",
+      "status": "PASS",
+      "detail": "Flags reflect pre-imputation missingness."
+    },
+    {
+      "check": "test: finite numeric inputs",
+      "status": "PASS",
+      "detail": "No missing, infinite, or text model inputs."
+    },
+    {
+      "check": "No exact predictor-vector overlap: train/validation",
+      "status": "PASS",
+      "detail": "0 shared full predictor fingerprints. Near-duplicates are not ruled out."
+    },
+    {
+      "check": "No exact predictor-vector overlap: train/test",
+      "status": "PASS",
+      "detail": "0 shared full predictor fingerprints. Near-duplicates are not ruled out."
+    },
+    {
+      "check": "No exact predictor-vector overlap: validation/test",
+      "status": "PASS",
+      "detail": "0 shared full predictor fingerprints. Near-duplicates are not ruled out."
+    },
+    {
+      "check": "No adjacent boundary continuation",
+      "status": "PASS",
+      "detail": "No retained positive readings continue directly across either chronological boundary."
+    }
+  ],
+  "unresolved_risks": [
+    {
+      "risk": "Label provenance",
+      "status": "UNRESOLVED",
+      "detail": "Class meaning, label assignment time, and label-generation formula are undocumented."
+    },
+    {
+      "risk": "Prediction-time availability",
+      "status": "UNRESOLVED",
+      "detail": "All sensor timestamps need provenance; maintenance/history counters are especially sensitive to post-fault updates."
+    },
+    {
+      "risk": "Fault sequences across holdouts",
+      "status": "PROXY-RUN CROSSING ADDRESSED",
+      "detail": "Complete crossing positive runs excluded (444 rows); true event independence is still unverified without event IDs."
+    },
+    {
+      "risk": "Label-informed exclusion",
+      "status": "DISCLOSED",
+      "detail": "Fixed rule uses labels only to exclude complete crossing runs. Exclusions change case mix; recall applies to the retained population. No threshold/model scores selected the rule."
+    },
+    {
+      "risk": "Prior full-dataset exploration",
+      "status": "DISCLOSED",
+      "detail": "EDA examined the full dataset before splitting. Test is a retrospective holdout, not a never-inspected final dataset. No model or threshold has been tuned."
+    }
+  ],
+  "boundary_continuations": [],
+  "exact_predictor_overlap": [
+    {
+      "partitions": "train/validation",
+      "shared_feature_fingerprints": 0
+    },
+    {
+      "partitions": "train/test",
+      "shared_feature_fingerprints": 0
+    },
+    {
+      "partitions": "validation/test",
+      "shared_feature_fingerprints": 0
+    }
+  ],
+  "timing_sensitive_features_for_review": [],
+  "timing_sensitive_features_removed": [
+    "prior_fault_count",
+    "hours_since_last_maintenance",
+    "component_age_days",
+    "operating_hours_total",
+    "cumulative_energy_MWh",
+    "load_cycles"
+  ],
+  "excluded_boundary_sequence_rows": 444,
+  "provisional_conservative_feature_columns": [
+    "rated_power_kW",
+    "wind_speed_mps",
+    "wind_direction_deg",
+    "turbulence_intensity",
+    "air_density_kgm3",
+    "ambient_temp_C",
+    "humidity_pct",
+    "power_output_kW",
+    "rotor_speed_rpm",
+    "blade_pitch_angle_deg",
+    "yaw_misalignment_deg",
+    "gearbox_oil_temp_C",
+    "gearbox_bearing_temp_C",
+    "generator_bearing_temp_C",
+    "generator_winding_temp_C",
+    "main_bearing_temp_C",
+    "nacelle_temp_C",
+    "drivetrain_vibration_rms_mmps",
+    "tower_vibration_mmps",
+    "vib_fft_bearing_bpfo",
+    "vib_fft_bearing_bpfi",
+    "vib_fft_gearmesh",
+    "vib_fft_sideband",
+    "oil_particle_count",
+    "oil_pressure_bar",
+    "gearbox_oil_temp_C_missing",
+    "generator_bearing_temp_C_missing",
+    "oil_pressure_bar_missing"
+  ],
+  "conservative_list_note": "Six timing-sensitive fields removed; remaining sensor timing and label provenance still require documentation.",
+  "data_modified": false,
+  "model_fitted": false
+}

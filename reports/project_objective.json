@@ -1,0 +1,44 @@
+{
+  "organization": "Aeolus Renewables",
+  "project_stage": "historical proof of concept",
+  "task": "current drivetrain-condition classification",
+  "intended_users": [
+    "operations-centre analysts",
+    "maintenance planners"
+  ],
+  "input": "multi-channel sensor signature available at the current decision timestamp",
+  "intended_output": [
+    "normal",
+    "fault"
+  ],
+  "label_mapping_status": "provisional: failure=1 as fault and failure=0 as normal require source confirmation, including drivetrain specificity",
+  "positive_class_code_pending_domain_confirmation": 1,
+  "primary_metric": "fault-class recall",
+  "supporting_metrics": [
+    "precision",
+    "false positives",
+    "false negatives",
+    "F2 score",
+    "average precision"
+  ],
+  "operational_alert_metrics": "false alerts per turbine-day and independent-event recall require event/alert definitions, valid coverage, and deduplication rules",
+  "selection_policy": "Use validation only for later model and threshold choices; prioritize recall while reporting false-alert burden. No numeric recall or precision target is assumed.",
+  "comparison_plan": "Compare later models with a simple fixed-threshold baseline under the same retained-data split and label assumptions. Select any threshold rules on training/validation only.",
+  "error_cost_assumption": "Missed faulty drivetrains are more costly than unnecessary inspections; exact monetary costs are unspecified.",
+  "forecast_horizon": "none: detecting faults already present, not forecasting a future failure time",
+  "business_aspirations_not_validated": [
+    "catch present faults before catastrophic escalation",
+    "reduce unplanned downtime",
+    "protect saleable energy revenue",
+    "contain repair escalation"
+  ],
+  "fleet_context": "1150 turbines is user-provided business context; the dataset contains 15 turbines and does not validate fleet-wide results",
+  "deployment_status": "not validated for live operations",
+  "provenance_limitations": [
+    "Undocumented target semantics and assignment time",
+    "Undocumented sensor aggregation/FFT windows and data availability",
+    "Retrospective full-data EDA",
+    "Label-informed boundary exclusions and undocumented independent-event IDs"
+  ],
+  "model_training_performed": false
+}

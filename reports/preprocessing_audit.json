@@ -1,0 +1,80 @@
+{
+  "status": "Both approved mitigations verified",
+  "source_sha256": "3d4ebfcd1ceddb1565428b6435e6b9c4ceca18c03b2c762e764e19f7222f82b9",
+  "excluded_rows": 444,
+  "excluded_positive_proxy_runs": 2,
+  "retained_rows": 131316,
+  "timing_sensitive_features_removed": [
+    "prior_fault_count",
+    "hours_since_last_maintenance",
+    "component_age_days",
+    "operating_hours_total",
+    "cumulative_energy_MWh",
+    "load_cycles"
+  ],
+  "model_feature_count": 28,
+  "retained_training_above_rated_power": 11015,
+  "constant_training_features": [],
+  "high_correlation_training_pairs": [
+    {
+      "feature_1": "air_density_kgm3",
+      "feature_2": "ambient_temp_C",
+      "pearson": -0.9617137590344972,
+      "spearman": -0.9635673852364367
+    },
+    {
+      "feature_1": "ambient_temp_C",
+      "feature_2": "nacelle_temp_C",
+      "pearson": 0.9614726168443065,
+      "spearman": 0.9629403831421339
+    },
+    {
+      "feature_1": "gearbox_oil_temp_C",
+      "feature_2": "gearbox_bearing_temp_C",
+      "pearson": 0.9664219304845111,
+      "spearman": 0.9309896282979931
+    },
+    {
+      "feature_1": "generator_bearing_temp_C",
+      "feature_2": "generator_winding_temp_C",
+      "pearson": 0.9594101943943047,
+      "spearman": 0.8944528245574497
+    },
+    {
+      "feature_1": "generator_bearing_temp_C",
+      "feature_2": "main_bearing_temp_C",
+      "pearson": 0.950931768682724,
+      "spearman": 0.910913779860536
+    }
+  ],
+  "technical_checks_passed": true,
+  "remaining_risks": [
+    {
+      "risk": "Label provenance",
+      "status": "UNRESOLVED",
+      "detail": "Class meaning, label assignment time, and label-generation formula are undocumented."
+    },
+    {
+      "risk": "Prediction-time availability",
+      "status": "UNRESOLVED",
+      "detail": "All sensor timestamps need provenance; maintenance/history counters are especially sensitive to post-fault updates."
+    },
+    {
+      "risk": "Fault sequences across holdouts",
+      "status": "PROXY-RUN CROSSING ADDRESSED",
+      "detail": "Complete crossing positive runs excluded (444 rows); true event independence is still unverified without event IDs."
+    },
+    {
+      "risk": "Label-informed exclusion",
+      "status": "DISCLOSED",
+      "detail": "Fixed rule uses labels only to exclude complete crossing runs. Exclusions change case mix; recall applies to the retained population. No threshold/model scores selected the rule."
+    },
+    {
+      "risk": "Prior full-dataset exploration",
+      "status": "DISCLOSED",
+      "detail": "EDA examined the full dataset before splitting. Test is a retrospective holdout, not a never-inspected final dataset. No model or threshold has been tuned."
+    }
+  ],
+  "leakage_free_certified": false,
+  "model_fitted": false
+}

@@ -1,0 +1,44 @@
+{
+  "model": "ANN epoch 5",
+  "threshold": 0.5,
+  "test_rows": 13176,
+  "fault_labeled_rows": 884,
+  "test_start": "2024-02-24T21:30:00",
+  "test_end": "2024-03-01T23:50:00",
+  "metrics": {
+    "Accuracy": 0.909077109896782,
+    "Recall": 0.8235294117647058,
+    "Precision": 0.41129943502824856,
+    "F1": 0.5486058779201206
+  },
+  "confusion_matrix_labels": [
+    0,
+    1
+  ],
+  "confusion_matrix": [
+    [
+      11250,
+      1042
+    ],
+    [
+      156,
+      728
+    ]
+  ],
+  "true_negatives": 11250,
+  "false_positives": 1042,
+  "false_negatives": 156,
+  "true_positives": 728,
+  "false_discovery_fraction": 0.5887005649717514,
+  "source_sha256": "3d4ebfcd1ceddb1565428b6435e6b9c4ceca18c03b2c762e764e19f7222f82b9",
+  "model_sha256": "94989162b651f93a9ecbb5f50f6f234eca5f2dc24159625e98dd5e29f415c026",
+  "scaler_sha256": "e5fd2f6ae5290f3ad2c01194a43a6b72909cb588375a754dd6a5f0c288460d23",
+  "test_used_for_model_or_threshold_selection": false,
+  "interpretation": "Final retrospective row-level holdout estimate, not verified live or independent-event performance.",
+  "limitations": [
+    "Test period included in prior EDA",
+    "Row split may share episodes and boundary timestamps",
+    "Undocumented label/sensor provenance",
+    "Repeated validation selection"
+  ]
+}
